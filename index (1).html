@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Chat UI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+/* CHAT BOX */
+.chat-box{
+  width:100%;
+  max-width:420px;
+  height:85vh;
+  backdrop-filter:blur(20px);
+  background:rgba(255,255,255,0.08);
+  border-radius:20px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+
+/* HEADER */
+.header{
+  padding:15px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:rgba(255,255,255,0.05);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.avatar{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:linear-gradient(45deg,#ff9a9e,#fad0c4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.name{
+  font-weight:600;
+  color:white;
+}
+
+.status{
+  font-size:12px;
+  color:#bdbdbd;
+}
+
+/* MESSAGES */
+.messages{
+  flex:1;
+  padding:15px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.msg{
+  max-width:75%;
+  padding:10px 14px;
+  border-radius:15px;
+  font-size:14px;
+  line-height:1.4;
+  animation:fade 0.3s ease;
+}
+
+.me{
+  align-self:flex-end;
+  background:linear-gradient(135deg,#00f2fe,#4facfe);
+  color:white;
+  border-bottom-right-radius:5px;
+}
+
+.bot{
+  align-self:flex-start;
+  background:rgba(255,255,255,0.1);
+  color:white;
+  border-bottom-left-radius:5px;
+}
+
+/* INPUT */
+.input-area{
+  display:flex;
+  padding:10px;
+  gap:10px;
+  background:rgba(255,255,255,0.05);
+}
+
+input{
+  flex:1;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+}
+
+button{
+  padding:10px 15px;
+  border:none;
+  border-radius:10px;
+  background:#4facfe;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(5px);}
+  to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-box">
+
+  <div class="header">
+    <div class="avatar">🤖</div>
+    <div>
+      <div class="name">Chat Bot</div>
+      <div class="status">Online</div>
+    </div>
+  </div>
+
+  <div class="messages" id="messages">
+    <div class="msg bot">Hello 👋</div>
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="input" placeholder="Type message...">
+    <button onclick="send()">Send</button>
+  </div>
+
+</div>
+
+<script>
+const messages = document.getElementById("messages");
+const input = document.getElementById("input");
+
+const replies = [
+  "Nice 👍",
+  "Cool 😎",
+  "Tell me more 👀",
+  "That's awesome 🔥",
+  "Haha 😂"
+];
+
+function send(){
+  if(input.value.trim() === "") return;
+
+  let msg = document.createElement("div");
+  msg.className = "msg me";
+  msg.innerText = input.value;
+  messages.appendChild(msg);
+
+  input.value = "";
+  messages.scrollTop = messages.scrollHeight;
+
+  setTimeout(()=>{
+    let bot = document.createElement("div");
+    bot.className = "msg bot";
+    bot.innerText = replies[Math.floor(Math.random()*replies.length)];
+    messages.appendChild(bot);
+    messages.scrollTop = messages.scrollHeight;
+  },1000);
+}
+</script>
+
+</body>
+</html>
